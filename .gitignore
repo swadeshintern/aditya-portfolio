@@ -3,3 +3,6 @@ node_modules
 out
 AGENTS.md
 .env*
+
+.vercel
+.env*

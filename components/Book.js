@@ -42,6 +42,11 @@ export default function Book() {
   const [moving, setMoving] = useState([]);
   const [small, setSmall] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [mcur, setMcur] = useState(0);
+  const [mmove, setMmove] = useState(-1);
+  const mcurRef = useRef(0);
+  const mtimer = useRef();
+  const touch = useRef(null);
   const [motes, setMotes] = useState([]);
   const timer = useRef();
 
@@ -80,15 +85,30 @@ export default function Book() {
   const goTo = useCallback((side) => go(sideCur(side)), [go]);
   const api = { go, goTo };
 
+  const mgo = useCallback((n) => {
+    const c = mcurRef.current;
+    const t = Math.max(0, Math.min(SIDES - 1, n));
+    if (t === c) return;
+    mcurRef.current = t;
+    setMmove(Math.min(c, t));
+    clearTimeout(mtimer.current);
+    mtimer.current = setTimeout(() => setMmove(-1), 1300);
+    setMcur(t);
+  }, [SIDES]);
+
   useEffect(() => {
-    if (small) return;
     const k = (e) => {
+      if (small) {
+        if (e.key === "ArrowRight") mgo(mcurRef.current + 1);
+        if (e.key === "ArrowLeft") mgo(mcurRef.current - 1);
+        return;
+      }
       if (e.key === "ArrowRight") go(curRef.current + 1);
       if (e.key === "ArrowLeft") go(curRef.current - 1);
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [go, small]);
+  }, [go, small, mgo]);
 
   const activeSides = cur === 0 ? [0] : cur === N ? [SIDES - 1] : [2 * cur - 1, 2 * cur];
 
@@ -102,19 +122,61 @@ export default function Book() {
 
   if (!mounted) return <main className="stage" suppressHydrationWarning />;
 
-  /* ---------- Mobile / small: scrolling book ---------- */
+  /* ---------- Phone: single-page 3D book ---------- */
   if (small) {
+    const mapi = { go: mgo, goTo: mgo };
+    const onTS = (e) => { const t = e.touches[0]; touch.current = [t.clientX, t.clientY]; };
+    const onTE = (e) => {
+      if (!touch.current) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touch.current[0], dy = t.clientY - touch.current[1];
+      touch.current = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) mgo(mcurRef.current + (dx < 0 ? 1 : -1));
+    };
     return (
-      <main className="scroll-mode">
-        {dust}
-        <section className="m-cover"><Cover onOpen={() => document.getElementById("m-2")?.scrollIntoView({ behavior: "smooth" })} /></section>
-        {Array.from({ length: SIDES - 2 }, (_, i) => i + 1).map((s) => (
-          <section key={s} id={`m-${s}`} className="face m-face paper">
-            {renderSide(s, { go: () => {}, goTo: (x) => document.getElementById(`m-${x}`)?.scrollIntoView({ behavior: "smooth" }) })}
-          </section>
-        ))}
-        <footer className="m-foot">Aditya Kumar Mishra · © 2026</footer>
-      </main>
+      <ActiveCtx.Provider value={[mcur]}>
+        <main className="stage single" onTouchStart={onTS} onTouchEnd={onTE}>
+          {dust}
+          <div className="topbar">
+            <span className="logo sitaram" role="img" aria-label="॥ सीताराम ॥" style={{ "--sr": `url(${BASE}/sitaram.png)` }} />
+            <span className="status">{chapters[mcur].label}</span>
+          </div>
+          <div className="book-wrap">
+            <div className="book">
+              {Array.from({ length: SIDES }, (_, i) => {
+                const flipped = mcur > i;
+                const z = mmove === i ? 100 : flipped ? i : SIDES - i;
+                return (
+                  <motion.div
+                    key={i}
+                    className="leaf"
+                    initial={false}
+                    animate={{ rotateY: flipped ? -180 : 0 }}
+                    transition={{ duration: 0.9, ease: [0.645, 0.045, 0.355, 1] }}
+                    style={{ zIndex: z }}
+                  >
+                    <div className={`face front ${isDark(i) ? "dark" : "paper right"} ${mcur === i ? "" : "ghosted"}`}>
+                      {renderSide(i, mapi)}
+                      {!isDark(i) && <Foot s={i} />}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="m-nav">
+            <button onClick={() => mgo(mcur - 1)} disabled={mcur === 0} aria-label="Previous page">‹</button>
+            <span>{mcur + 1} / {SIDES}</span>
+            <button onClick={() => mgo(mcur + 1)} disabled={mcur === SIDES - 1} aria-label="Next page">›</button>
+          </div>
+          <nav className="dock">
+            {chapters.slice(1, 11).map((c, i) => (
+              <button key={c.id} className={mcur === i + 1 ? "on" : ""} onClick={() => mgo(i + 1)}>{c.label}</button>
+            ))}
+          </nav>
+          <p className="hint">swipe or tap ‹ › to turn pages</p>
+        </main>
+      </ActiveCtx.Provider>
     );
   }
 
