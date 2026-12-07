@@ -363,7 +363,6 @@ export function Education() {
         {education.map((e) => (
           <div key={e.t} className="ed-i">
             <i className="dot2" />
-            <span className="chip y">{e.y}</span>
             <b>{e.t}</b>
             {e.s && <p>{e.s}</p>}
             {e.x && <p className="note">Coursework: {e.x}</p>}
