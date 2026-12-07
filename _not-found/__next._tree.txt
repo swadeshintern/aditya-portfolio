@@ -1,0 +1,4 @@
+:HL["/aditya-portfolio/_next/static/chunks/2ki2eckc-5my7.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"33MH-5SsQAzoFyxCApGdp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

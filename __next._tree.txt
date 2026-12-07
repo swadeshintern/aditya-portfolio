@@ -1,0 +1,10 @@
+:HL["/aditya-portfolio/_next/static/chunks/2ki2eckc-5my7.css","style"]
+:HL["/aditya-portfolio/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/156b5d16f01a9f5f-s.p.2c-43iqdh9ttx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/76298e92c3705b14-s.p.0dvx36ad_rzpa.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/84be814e0472ff9b-s.p.01npz8736q7k4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aditya-portfolio/_next/static/media/c292aa46dff2a31b-s.p.283562-kfm0pv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"33MH-5SsQAzoFyxCApGdp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
